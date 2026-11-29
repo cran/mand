@@ -13,10 +13,13 @@ output:
     fig_height: 3
   rmarkdown::html_vignette:
 vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{4.2 Prediction Model}
   %\VignetteEncoding[UTF-8]{inputenc}
 ---
+
+%\VignetteIndexEntry{Multivariate Prediction Models}
+%\VignetteEngine{knitr::rmarkdown}
+%\VignetteEncoding{UTF-8}
+
 
 `r Sys.Date()` @Atsushi Kawaguchi
 

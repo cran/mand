@@ -13,13 +13,15 @@ output:
     fig_height: 3
   rmarkdown::html_vignette:
 vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{1 Introduction}
   %\VignetteEncoding[UTF-8]{inputenc}
 ---
 
+%\VignetteIndexEntry{Introduction to mand}
+%\VignetteEngine{knitr::rmarkdown}
+%\VignetteEncoding{UTF-8}
+
+
 <!--
-%\VignetteEngine{knitr::knitr}
 %\\VignetteIndexEntry{mand}
 -->
 

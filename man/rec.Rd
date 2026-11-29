@@ -21,6 +21,11 @@ This is a function that restores the vectorized image to its original dimensions
 }
 \details{
 \code{rec} requires a vector to be converted to a array.
+
+
+Ver. 3.1 reconstructs compact basis objects by direct accumulation into
+the original image space. Legacy basis objects remain supported and the
+existing argument names, order, and default values are unchanged.
 }
 \examples{
 

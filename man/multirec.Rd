@@ -38,6 +38,11 @@ This is a function that returns the weight vector of multiple components obtaine
 }
 \details{
 \code{multirec} requires the output result of \code{msma} function.
+
+
+Ver. 3.1 supports batched reconstruction of multiple components from a
+compact basis. This avoids repeated conversion to the legacy basis
+representation while retaining the legacy input and output behavior.
 }
 \examples{
 \donttest{

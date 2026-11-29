@@ -58,6 +58,12 @@ atlastable <- function(x, y, atlasdataset = NULL, ROIids = NULL, ...) {
 #' @param A a list or a matrix correponding to the output for the \code{rbfunc} function with the argument hispec=FALSE or data matrix, respectivey. 
 #' @param B a list or a matrix.
 #' 
+#'
+#' @details
+#' Ver. 3.1 accepts both the legacy basis representation and the compact
+#' format version 2. For a compact basis, projection is calculated from
+#' the stored voxel indices, values, and basis pointers without first
+#' converting the object to the legacy list representation.
 #' @examples
 #' 
 #' imagedim1=c(10,10,10)
@@ -519,6 +525,11 @@ multicompplot <- function(object, x, comps = NULL, row4comp = 6, col4comp = 1, p
 #' @param XY a character, indicating "X" or "Y". "XY" for the scatter plots using X and Y scores from \code{msma}.
 #' @param signflip a logical if the sign in the block is flipped to pose the super as possitive.
 #'
+#'
+#' @details
+#' Ver. 3.1 supports batched reconstruction of multiple components from a
+#' compact basis. This avoids repeated conversion to the legacy basis
+#' representation while retaining the legacy input and output behavior.
 #' @examples
 #' \donttest{
 #' if (requireNamespace("msma", quietly = TRUE)) {
@@ -674,6 +685,21 @@ ptest <- function (object, Z = Z, newdata = NULL, testZ = NULL, regmethod = "glm
 #' @param mask a vector. 
 #' @param brainpos a logical vector. 
 #' 
+#'
+#' @param ... Additional Ver. 3.1 basis options. Supported options include
+#'   `basis` and `storage`. The defaults remain `basis = "current"` and
+#'   `storage = "legacy"` for backward compatibility. The formally
+#'   supported compact backend is selected with `storage = "compact"`.
+#'   `basis = "wendland_c2"` and `basis = "bspline_linear"` are
+#'   experimental in Ver. 3.1 and are not used by default.
+#'
+#' @details
+#' Ver. 3.1 preserves the original five arguments, their order, and their
+#' default values. New basis and storage options are supplied only through
+#' `...`. The `current` basis with `storage = "compact"` uses the compact
+#' format version 2 and is numerically compatible with the legacy basis.
+#' The Wendland C2 compact basis uses an internal support multiplier of 1.5
+#' in experimental evaluations. Linear B-spline is also experimental.
 #' @examples
 #' 
 #' imagedim1=c(10,10,10)
@@ -681,7 +707,7 @@ ptest <- function (object, Z = Z, newdata = NULL, testZ = NULL, regmethod = "glm
 #' B1 = rbfunc(imagedim=imagedim1, seppix=4, hispec=TRUE)
 #' B2 = rbfunc(imagedim=imagedim1, seppix=4, hispec=FALSE)
 #' 
-rbfunc <- function(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NULL) {
+rbfunc <- function(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NULL, ...) {
     h = sqrt(sum(rep(seppix, length(imagedim))^2))
     g = function(r) ifelse(r <= h, h^3 + 3 * h^2 * (h - r) + 3 * h * (h - r)^2 - 3 * (h - r)^3, ifelse(r <= 2 * h, (2 * h - 
         r)^3, 0))/(4 * h^2)
@@ -744,6 +770,11 @@ rbfunc <- function(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NUL
 #' @param B a list or a matrix indicating the basis function used in the dimension reduction.
 #' @param mask a list or a matrix indicating the mask image used in the dimension reduction.
 #' 
+#'
+#' @details
+#' Ver. 3.1 reconstructs compact basis objects by direct accumulation into
+#' the original image space. Legacy basis objects remain supported and the
+#' existing argument names, order, and default values are unchanged.
 #' @examples
 #' 
 #' imagedim1=c(10,10,10)

@@ -5,7 +5,7 @@
 \alias{rbfunc}
 \title{Radial Basis Function}
 \usage{
-rbfunc(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NULL)
+rbfunc(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NULL, ...)
 }
 \arguments{
 \item{imagedim}{a vector indicating image three dimension.}
@@ -17,12 +17,27 @@ rbfunc(imagedim, seppix, hispec = FALSE, mask = NULL, brainpos = NULL)
 \item{mask}{a vector.}
 
 \item{brainpos}{a logical vector.}
+
+\item{...}{Additional Ver. 3.1 basis options. Supported options include
+`basis` and `storage`. The defaults remain `basis = "current"` and
+`storage = "legacy"` for backward compatibility. The formally
+supported compact backend is selected with `storage = "compact"`.
+`basis = "wendland_c2"` and `basis = "bspline_linear"` are
+experimental in Ver. 3.1 and are not used by default.}
 }
 \description{
 This makes a radial basis function.
 }
 \details{
 \code{rbfunc} requires the dimensions of the original image to be applied and the knot interval. The output is obtained as a matrix, with the number of rows corresponding to the number of voxels in the original image and the number of columns determined by the knot spacing. By setting hispec = TRUE, you can get the output in list format with a smaller memory.
+
+
+Ver. 3.1 preserves the original five arguments, their order, and their
+default values. New basis and storage options are supplied only through
+`...`. The `current` basis with `storage = "compact"` uses the compact
+format version 2 and is numerically compatible with the legacy basis.
+The Wendland C2 compact basis uses an internal support multiplier of 1.5
+in experimental evaluations. Linear B-spline is also experimental.
 }
 \examples{
 

@@ -7,7 +7,7 @@ testthat::test_that("book-facing API is exported", {
   testthat::expect_true(all(expected %in% getNamespaceExports("mand")))
 })
 
-testthat::test_that("book-facing formal arguments are unchanged", {
+testthat::test_that("book-facing formal arguments remain backward compatible", {
   contract <- list(
     atlastable = c("x", "y", "atlasdataset", "ROIids", "..."),
     basisprod = c("A", "B"),
@@ -31,10 +31,26 @@ testthat::test_that("book-facing formal arguments are unchanged", {
       "sd1", "rho", "zeromask", "reduce", "output", "seed"),
     sizechange = c("img1", "simscale", "refsize", "...")
   )
+  # mand 3.1 adds ... after the five legacy rbfunc arguments.
+  contract[["rbfunc"]] <- c(contract[["rbfunc"]], "...")
+
   for (name in names(contract)) {
     testthat::expect_identical(
       names(formals(getExportedValue("mand", name))), contract[[name]],
       info = name
     )
   }
+})
+
+testthat::test_that("rbfunc preserves legacy arguments before dots", {
+  rb_formals <- formals(mand::rbfunc)
+
+  testthat::expect_identical(
+    names(rb_formals),
+    c("imagedim", "seppix", "hispec", "mask", "brainpos", "...")
+  )
+
+  testthat::expect_identical(rb_formals$hispec, FALSE)
+  testthat::expect_null(rb_formals$mask)
+  testthat::expect_null(rb_formals$brainpos)
 })

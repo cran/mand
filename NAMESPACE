@@ -12,19 +12,25 @@ export(rbfunc)
 export(rec)
 export(simbrain)
 export(sizechange)
-importFrom(grDevices,col2rgb)
-importFrom(grDevices,dev.size)
-importFrom(grDevices,gray)
-importFrom(grDevices,rgb)
-importFrom(graphics,abline)
-importFrom(graphics,axis)
-importFrom(graphics,layout)
-importFrom(graphics,mtext)
-importFrom(graphics,par)
-importFrom(graphics,plot.new)
-importFrom(graphics,rect)
-importFrom(graphics,text)
-importFrom(stats,aggregate)
-importFrom(stats,dist)
-importFrom(stats,predict)
-importFrom(stats,rnorm)
+importFrom(grDevices,
+  col2rgb,
+  dev.size,
+  gray,
+  rgb
+)
+importFrom(graphics,
+  abline,
+  axis,
+  layout,
+  mtext,
+  par,
+  plot.new,
+  rect,
+  text
+)
+importFrom(stats,
+  aggregate,
+  dist,
+  predict,
+  rnorm
+)

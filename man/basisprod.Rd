@@ -17,6 +17,12 @@ This is a function to product the output for the rbfunc function with data matri
 }
 \details{
 \code{basisprod} requires one list and one matrix.
+
+
+Ver. 3.1 accepts both the legacy basis representation and the compact
+format version 2. For a compact basis, projection is calculated from
+the stored voxel indices, values, and basis pointers without first
+converting the object to the legacy list representation.
 }
 \examples{
 

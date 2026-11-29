@@ -13,13 +13,15 @@ output:
     fig_height: 3
   rmarkdown::html_vignette:
 vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{Overview}
   %\VignetteEncoding[UTF-8]{inputenc}
 ---
 
+%\VignetteIndexEntry{Overview of mand}
+%\VignetteEngine{knitr::rmarkdown}
+%\VignetteEncoding{UTF-8}
+
+
 <!--
-%\VignetteEngine{knitr::knitr}
 %\\VignetteIndexEntry{mand}
 -->
 
@@ -342,3 +344,52 @@ It is set to display four columns per component.
 ws = multirec(fit113, imagedim=img1$imagedim, B=B1, mask=img1$brainpos)
 multicompplot(ws, template, col4comp=4)
 ```
+
+## Basis storage options in mand 3.1
+
+The default behavior of `rbfunc()` is unchanged. Existing code continues
+to use the current basis and legacy storage representation.
+
+```{r basis-v31-interface, eval=FALSE}
+B_legacy <- rbfunc(
+    imagedim,
+    seppix = 8,
+    mask = mask
+)
+
+B_compact <- rbfunc(
+    imagedim,
+    seppix = 8,
+    mask = mask,
+    basis = "current",
+    storage = "compact"
+)
+```
+
+The compact representation can be used directly by `basisprod()`,
+`rec()`, and `multirec()`. For the current basis, compact and legacy
+representations are intended to give numerically equivalent results.
+
+The `wendland_c2` and `bspline_linear` bases are experimental in
+mand 3.1. They are not selected by default. OASIS1 representative-image
+validation showed substantial memory reduction, but the prespecified
+accuracy criteria for formal adoption were not met.
+
+```{r basis-v31-experimental, eval=FALSE}
+B_wendland <- rbfunc(
+    imagedim,
+    seppix = 8,
+    mask = mask,
+    basis = "wendland_c2",
+    storage = "compact"
+)
+
+B_bspline <- rbfunc(
+    imagedim,
+    seppix = 8,
+    mask = mask,
+    basis = "bspline_linear",
+    storage = "compact"
+)
+```
+

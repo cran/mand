@@ -1,7 +1,7 @@
 Package: mand
 Type: Package
 Title: Multivariate Analysis for Neuroimaging Data
-Version: 3.0
+Version: 3.1
 Authors@R: person("Atsushi", "Kawaguchi", role = c("aut", "cre"), email = "kawa_a24@yahoo.co.jp")
 Description: Provides functions for multivariate analysis and visualization of neuroimaging data. The package contains the functions and example data used in the book 'Multivariate Analysis for Neuroimaging Data' by Kawaguchi (2021, ISBN:
                            978-0367255329). It includes utilities for image visualization, image data matrix construction, basis reconstruction, multicomponent visualization, predictive modeling, simulation, and multiblock analysis. Version
@@ -10,14 +10,14 @@ License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
 Imports: stats, methods, graphics, grDevices, oro.nifti
-Suggests: testthat, knitr, rmarkdown, caret, mnormt, msma
+Suggests: testthat, knitr, rmarkdown, caret, mnormt, msma, Matrix
 VignetteBuilder: knitr
-RoxygenNote: 7.3.3
 Depends: R (>= 3.5.0)
 Language: en-US
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-09-13 07:59:49 UTC; kawaa
+Packaged: 2026-11-29 03:12:05 UTC; kawaa
 Author: Atsushi Kawaguchi [aut, cre]
 Maintainer: Atsushi Kawaguchi <kawa_a24@yahoo.co.jp>
 Repository: CRAN
-Date/Publication: 2026-09-14 07:10:02 UTC
+Date/Publication: 2026-11-29 05:40:02 UTC

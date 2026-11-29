@@ -1,3 +1,29 @@
+# mand 3.1
+
+## Basis representation and reconstruction in Ver. 3.1
+
+- Preserved the original `rbfunc()` argument names, order, and default
+  behavior. New options are supplied through the trailing `...`.
+- Added the formally supported `current + compact` backend using compact
+  format version 2.
+- Added compact backends to `basisprod()`, `rec()`, and `multirec()`.
+- Added direct compact-basis construction and batched reconstruction of
+  multiple components.
+- Retained `basis = "current"` and `storage = "legacy"` as the defaults.
+- Added `wendland_c2 + compact` as an experimental basis. Its internal
+  experimental support multiplier is 1.5.
+- Added `bspline_linear + compact` as an experimental basis.
+- Kept operator and sparse storage outside the Ver. 3.1 public API.
+
+# mand 3.1 (development)
+
+* Added experimental compact basis storage for rbfunc().
+* Added Wendland C2 and linear B-spline basis options.
+* Added direct-accumulation reconstruction for rec().
+* Added multi-component reconstruction for compact bases in multirec().
+* Legacy current-basis behavior remains the default.
+* Optimized direct compact and preallocated linear B-spline constructors.
+
 # mand 3.0
 
 ## Compatibility

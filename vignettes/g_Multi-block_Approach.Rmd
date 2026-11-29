@@ -13,13 +13,15 @@ output:
     fig_height: 3
   rmarkdown::html_vignette:
 vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{5 Multi-block Approach}
   %\VignetteEncoding[UTF-8]{inputenc}
 ---
 
+%\VignetteIndexEntry{Multi-block Approaches}
+%\VignetteEngine{knitr::rmarkdown}
+%\VignetteEncoding{UTF-8}
+
+
 <!--
-%\VignetteEngine{knitr::knitr}
 %\\VignetteIndexEntry{mand}
 -->
 

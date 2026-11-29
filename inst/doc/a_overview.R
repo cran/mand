@@ -168,3 +168,35 @@ atlastable(tmpatlas, outstat2, atlasdataset)
 ws = multirec(fit113, imagedim=img1$imagedim, B=B1, mask=img1$brainpos)
 multicompplot(ws, template, col4comp=4)
 
+## ----basis-v31-interface, eval=FALSE----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# B_legacy <- rbfunc(
+#     imagedim,
+#     seppix = 8,
+#     mask = mask
+# )
+# 
+# B_compact <- rbfunc(
+#     imagedim,
+#     seppix = 8,
+#     mask = mask,
+#     basis = "current",
+#     storage = "compact"
+# )
+
+## ----basis-v31-experimental, eval=FALSE-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# B_wendland <- rbfunc(
+#     imagedim,
+#     seppix = 8,
+#     mask = mask,
+#     basis = "wendland_c2",
+#     storage = "compact"
+# )
+# 
+# B_bspline <- rbfunc(
+#     imagedim,
+#     seppix = 8,
+#     mask = mask,
+#     basis = "bspline_linear",
+#     storage = "compact"
+# )
+
